@@ -1,19 +1,45 @@
-# ZMK Config — Ferris Sweep + Prospector Dongle
+# ZMK Keyboards Config
 
-Personal ZMK firmware configuration running on ZMK `main` (Zephyr 4.1) with a **Beekeeb Prospector** desktop dongle (Seeed Studio XIAO nRF52840 + color status display).
+Unified ZMK firmware configuration running on ZMK `main` (Zephyr 4.1), sharing a common TailorKey Dvorak keymap core across multiple split keyboards.
 
-## Hardware
-- **Keyboard:** Ferris Sweep (34-key reversible direct-pin PCB) with nRFMicro 1.4 controllers (`nrfmicro/nrf52840/zmk`)
-- **Central Dongle:** Seeed Studio XIAO nRF52840 (`xiao_ble//zmk`) running `sweep_dongle prospector_adapter`
+## Keyboards
+
+| Keyboard | Keys | Controllers | Mode | Sleep |
+| :--- | :---: | :--- | :--- | :--- |
+| **Ferris Sweep** | 34 | nRFMicro 1.4 (`nrfmicro/nrf52840/zmk`) | Beekeeb Prospector dongle (`xiao_ble//zmk`) | 15 min |
+| **GEIGEIGEIST TOTEM** | 38 | Seeed XIAO nRF52840 (`xiao_ble//zmk`) | Standalone BLE split | 60 min |
+
+*(Planned: standalone Toucan 2, Prospector dongle build for TOTEM, Balbuzzard dongle, and cross-OS Nordic/macOS support.)*
+
+## Repository Layout
+
+```text
+config/
+├── west.yml                    # ZMK main + Prospector module
+├── shared/
+│   ├── layers.dtsi             # Shared 4-char layer IDs (BASE..MDIA)
+│   ├── macros.dtsi             # Dead-key space helpers (m_tksp, m_qtsp, m_tlsp)
+│   ├── behaviors.dtsi          # TailorKey HRMs (parameterized per board) + thumbs
+│   ├── combos_nordic.dtsi      # Nordic/Icelandic combos (å æ þ ´ ø ö ð)
+│   ├── layers_common.dtsi      # Layout-agnostic layers (NAV, MSE, FUNC, MDIA)
+│   └── layout_dvorak.dtsi      # Alpha-specific layers (BASE, SYM, NUM)
+├── sweep.keymap / sweep.conf / sweep_dongle.conf
+├── totem.keymap / totem.conf / totem_left.conf
+└── boards/shields/
+    ├── sweep/                  # Custom 34-key direct-pin shield + dongle overlay
+    └── totem/                  # 38-key matrix shield
+```
 
 ## Keymap Highlights
-- TailorKey Dvorak base with per-finger Home Row Mods (`tap-preferred`, opposite-hand triggers)
-- 7 layers: `BASE`, `NAV`, `MSE`, `SYM`, `NUM`, `FUNC`, `MDIA`
-- Left thumbs: `NAV/SPACE`, `MDIA/TAB`, and combo `MSE/ESC`
-- Right thumbs: `SYM/RET`, `NUM/BSPC`, and combo `FUNC/DEL`
-- Nordic/Icelandic combos (`å`, `æ`, `þ`, `´`, `ø`, `ö`, `ð`) and dead-key macros
+- **Base:** TailorKey Dvorak with per-finger Home Row Mods (`tap-preferred`, opposite-hand triggers)
+- **7 Layers:** `BASE`, `NAV`, `MSE`, `SYM`, `NUM`, `FUNC`, `MDIA`
+- **Thumbs:** `NAV/SPACE`, `MDIA/TAB`, `MSE/ESC` (left) | `SYM/RET`, `NUM/BSPC`, `FUNC/DEL` (right) — 3rd thumbs mapped to thumb combos on 34-key Sweep
+- **TOTEM extra outer pinkies:** One-shot Shift (`&sk LSHFT`, left) and acute dead-key (`´`, right)
+- **Nordic/Icelandic combos:** `å`, `æ`, `þ`, `´`, `ø`, `ö`, `ð`
+- **Media & BT (`MDIA`):** BT profiles `0`–`4`, `BT_PRV`/`BT_NXT`, `BT_CLR`/`BT_CLR_ALL`, `OUT_TOG`/`OUT_USB`, mirrored `&bootloader`, and right-hand media controls (`Stop`, `Prev`, `Vol-`, `Vol+`, `Next`, `Mute`, `Play/Pause`)
 
 ## Firmware Artifacts (`build.yaml`)
-- `sweep_dongle_prospector` — Central Prospector dongle (holds keymap, BLE host profiles, and display)
-- `sweep_left` / `sweep_right` — Peripheral keyboard halves (15-min deep sleep, wake on keypress)
-- `settings_reset` — Reset images for XIAO BLE and nRFMicro
+- `sweep_dongle_prospector` — Central Prospector dongle for Ferris Sweep
+- `sweep_left` / `sweep_right` — Peripheral Ferris Sweep halves
+- `totem_standalone_left` / `totem_standalone_right` — Standalone TOTEM halves
+- `settings_reset` — Reset images for `xiao_ble//zmk` and `nrfmicro/nrf52840/zmk`

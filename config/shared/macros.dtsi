@@ -1,0 +1,25 @@
+/* Shared macros (dead-key helpers for International layouts) */
+/ {
+    macros {
+        // Sends ` followed by Space
+        m_tksp: m_tksp {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp GRAVE &kp SPACE>;
+        };
+
+        // Sends ' followed by Space
+        m_qtsp: m_qtsp {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp SQT &kp SPACE>;
+        };
+
+        // Sends ~ followed by Space
+        m_tlsp: m_tlsp {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(GRAVE) &kp SPACE>;
+        };
+    };
+};

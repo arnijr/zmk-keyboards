@@ -1,0 +1,77 @@
+/*
+ * Shared Nordic / Icelandic combos on BASE.
+ *
+ * Each board keymap must define before including this file:
+ *   POS_LT_RING, POS_LT_MID                (left top row: , and .)
+ *   POS_LH_RING, POS_LH_MID, POS_LH_IDX    (left home row: O, E, U)
+ *   POS_RT_MID,  POS_RT_RING               (right top row: C and R)
+ *   POS_RH_IDX,  POS_RH_MID, POS_RH_RING   (right home row: H, T, N)
+ */
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        // å (aa) - Left O+E (Ring+Middle)
+        combo_aa {
+            timeout-ms = <40>;
+            key-positions = <POS_LH_RING POS_LH_MID>;
+            bindings = <&kp RA(W)>;
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+
+        // æ (ae) - Left E+U (Middle+Index)
+        combo_ae {
+            timeout-ms = <40>;
+            key-positions = <POS_LH_MID POS_LH_IDX>;
+            bindings = <&kp RA(Z)>;
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+
+        // þ (thorn) - Left Top Row , + . (Ring+Middle)
+        combo_thorn {
+            timeout-ms = <40>;
+            key-positions = <POS_LT_RING POS_LT_MID>;
+            bindings = <&kp RA(T)>;
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+
+        // ´ (Acute Accent) - Right T+N (Middle+Ring)
+        combo_accent {
+            timeout-ms = <40>;
+            key-positions = <POS_RH_MID POS_RH_RING>;
+            bindings = <&kp SQT>; // Dead-key for International layouts
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+
+        // ø (Norwegian oe) - Right H+T (Index+Middle)
+        combo_no_oe {
+            timeout-ms = <40>;
+            key-positions = <POS_RH_IDX POS_RH_MID>;
+            bindings = <&kp RA(L)>;
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+
+        // ö (Icelandic oe) - Right H+N (Index+Ring) [Wide Skip]
+        combo_is_oe {
+            timeout-ms = <40>;
+            key-positions = <POS_RH_IDX POS_RH_RING>;
+            bindings = <&kp RA(P)>; // AltGr binding for ö
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+
+        // ð (eth) - Right Top Row C+R (Middle+Ring)
+        combo_eth {
+            timeout-ms = <40>;
+            key-positions = <POS_RT_MID POS_RT_RING>;
+            bindings = <&kp RA(D)>;
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+    };
+};

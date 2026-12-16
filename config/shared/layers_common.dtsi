@@ -1,0 +1,36 @@
+/*
+ * Layout-agnostic 5-key half-row macros for NAV, MSE, FUNC, and MDIA.
+ * Shared across all boards regardless of alpha layout (Dvorak / QWERTY).
+ */
+
+/* --- NAV --- */
+#define NAV_L0  &kp LC(Z)    &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp LC(LS(Z))
+#define NAV_R0  &kp LC(Y)    &kp LC(V)     &kp LC(C)     &kp LC(X)     &kp LC(Z)
+#define NAV_L1  &kp LGUI     &kp LALT      &kp LCTRL     &kp LSHFT     &caps_word
+#define NAV_R1  &kp CAPS     &kp LEFT      &kp DOWN      &kp UP        &kp RIGHT
+#define NAV_L2  &none        &kp LA(F4)    &kp LC(F4)    &kp ESC       &none
+#define NAV_R2  &kp INS      &kp HOME      &kp PG_DN     &kp PG_UP     &kp END
+
+/* --- MSE --- */
+#define MSE_L0  &none        &kp RALT      &none         &none         &none
+#define MSE_R0  &kp K_REDO   &kp K_PASTE   &kp K_COPY    &kp K_CUT     &kp K_UNDO
+#define MSE_L1  &kp LGUI     &kp LALT      &kp LCTRL     &kp LSHFT     &none
+#define MSE_R1  &none        &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP &mmv MOVE_RIGHT
+#define MSE_L2  &none        &none         &none         &none         &none
+#define MSE_R2  &none        &msc SCRL_RIGHT &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT
+
+/* --- FUNC --- */
+#define FUNC_L0 &kp F12      &kp F7        &kp F8        &kp F9        &kp PSCRN
+#define FUNC_R0 &none        &none         &none         &kp RALT      &none
+#define FUNC_L1 &kp F11      &kp F4        &kp F5        &kp F6        &kp SLCK
+#define FUNC_R1 &none        &kp RSHFT     &kp RCTRL     &kp LALT      &kp RGUI
+#define FUNC_L2 &kp F10      &kp F1        &kp F2        &kp F3        &kp K_PP
+#define FUNC_R2 &none        &none         &none         &none         &none
+
+/* --- MDIA --- */
+#define MDIA_L0 &bt BT_SEL 0 &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+#define MDIA_R0 &none        &none         &none         &none         &none
+#define MDIA_L1 &bt BT_PRV   &bt BT_NXT    &none         &bt BT_CLR_ALL &bt BT_CLR
+#define MDIA_R1 &kp C_STOP   &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
+#define MDIA_L2 &bootloader  &sys_reset    &none         &none         &out OUT_USB
+#define MDIA_R2 &none        &none         &none         &none         &bootloader

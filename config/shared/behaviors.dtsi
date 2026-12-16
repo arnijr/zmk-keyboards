@@ -1,0 +1,124 @@
+/*
+ * Shared TailorKey HRM and thumb hold-tap behaviors.
+ *
+ * Each board keymap must define before including this file:
+ *   HRM_TRIGGER_L - opposite-hand + thumb key positions for left-hand HRMs
+ *   HRM_TRIGGER_R - opposite-hand + thumb key positions for right-hand HRMs
+ */
+/ {
+    behaviors {
+        // Left Pinky
+        hrm_lp: hrm_lp {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <260>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <HRM_TRIGGER_L>;
+            hold-trigger-on-release;
+        };
+
+        // Left Ring
+        hrm_lr: hrm_lr {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <240>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <HRM_TRIGGER_L>;
+            hold-trigger-on-release;
+        };
+
+        // Left Middle
+        hrm_lm: hrm_lm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <230>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <HRM_TRIGGER_L>;
+            hold-trigger-on-release;
+        };
+
+        // Left Index
+        hrm_li: hrm_li {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <190>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <100>;
+            hold-trigger-key-positions = <HRM_TRIGGER_L>;
+            hold-trigger-on-release;
+        };
+
+        // Right Index
+        hrm_ri: hrm_ri {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <190>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <100>;
+            hold-trigger-key-positions = <HRM_TRIGGER_R>;
+            hold-trigger-on-release;
+        };
+
+        // Right Middle
+        hrm_rm: hrm_rm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <230>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <HRM_TRIGGER_R>;
+            hold-trigger-on-release;
+        };
+
+        // Right Ring
+        hrm_rr: hrm_rr {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <240>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <HRM_TRIGGER_R>;
+            hold-trigger-on-release;
+        };
+
+        // Right Pinky
+        hrm_rp: hrm_rp {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <260>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <300>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <HRM_TRIGGER_R>;
+            hold-trigger-on-release;
+        };
+
+        // Base thumb hold-tap (layer on hold, key on tap)
+        thumbs: thumbs {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+            flavor = "balanced";
+            quick-tap-ms = <300>;
+        };
+    };
+};

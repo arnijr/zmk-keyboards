@@ -32,5 +32,5 @@
 #define MDIA_R0 &none        &none         &none         &none         &none
 #define MDIA_L1 &bt BT_PRV   &bt BT_NXT    &none         &bt BT_CLR_ALL &bt BT_CLR
 #define MDIA_R1 &kp C_STOP   &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
-#define MDIA_L2 &bootloader  &sys_reset    &none         &none         &out OUT_USB
+#define MDIA_L2 &bootloader  &sys_reset    &none         &out OUT_TOG  &out OUT_USB
 #define MDIA_R2 &none        &none         &none         &none         &bootloader

@@ -23,6 +23,12 @@ include:
     shield: sweep_right
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n -DCONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y -DCONFIG_CLOCK_CONTROL_NRF_K32SRC_500PPM=y -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000 -DCONFIG_BT_CTLR_TX_PWR_PLUS_8=y -DCONFIG_ZMK_EXT_POWER=n
   - board: xiao_ble//zmk
+    shield: totem_left
+    artifact-name: totem_standalone_left
+  - board: xiao_ble//zmk
+    shield: totem_right
+    artifact-name: totem_standalone_right
+  - board: xiao_ble//zmk
     shield: settings_reset
   - board: nrfmicro/nrf52840/zmk
     shield: settings_reset

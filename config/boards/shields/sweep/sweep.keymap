@@ -235,11 +235,11 @@
             require-prior-idle-ms = <100>;
         };
 
-        // Left Thumbs: Outer(30) + Inner(31) = MDIA / ESC
+        // Left Thumbs: Outer(30) + Inner(31) = MSE / ESC
         combo_magic_esc {
             timeout-ms = <50>;
             key-positions = <30 31>;
-            bindings = <&thumb_combo_behavior MDIA ESC>;
+            bindings = <&thumb_combo_behavior MSE ESC>;
             layers = <BASE>;
         };
 
@@ -296,7 +296,7 @@
     &m_qtsp              &hrm_lr RALT COMMA    &kp DOT               &kp P                 &kp Y                     &kp F                 &kp G                 &kp C                 &hrm_rr RALT R        &kp L
     &hrm_lp LGUI A       &hrm_lr LALT O        &hrm_lm LCTRL E       &hrm_li LSHFT U       &kp I                     &kp D                 &hrm_ri RSHFT H       &hrm_rm RCTRL T       &hrm_rr LALT N        &hrm_rp RGUI S
     &kp SEMI             &kp Q                 &kp J                 &kp K                 &kp X                     &kp B                 &kp M                 &kp W                 &kp V                 &kp Z
-                                                                     &thumbs NAV SPACE     &thumbs MSE TAB           &thumbs SYM RET       &thumbs NUM BSPC
+                                                                     &thumbs NAV SPACE     &thumbs MDIA TAB          &thumbs SYM RET       &thumbs NUM BSPC
             >;
         };
 

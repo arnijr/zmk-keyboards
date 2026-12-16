@@ -1,6 +1,6 @@
 # ZMK Keyboards Config
 
-Unified ZMK firmware configuration running on ZMK `main` (Zephyr 4.1), sharing a common TailorKey Dvorak keymap core across multiple split keyboards.
+Unified ZMK firmware configuration running on ZMK `main` (Zephyr 4.1), sharing a modified [Miryoku](https://github.com/manna-harbour/miryoku) layout (Dvorak base with TailorKey-tuned Home Row Mods and Nordic/Icelandic combos) across multiple split keyboards.
 
 ## Keyboards
 
@@ -43,3 +43,8 @@ config/
 - `sweep_left` / `sweep_right` — Peripheral Ferris Sweep halves
 - `totem_standalone_left` / `totem_standalone_right` — Standalone TOTEM halves
 - `settings_reset` — Reset images for `xiao_ble//zmk` and `nrfmicro/nrf52840/zmk`
+
+## Credits
+- **[Miryoku](https://github.com/manna-harbour/miryoku)** by Manna Harbour — foundational 36-key ergonomic layer & thumb architecture
+- **[Prospector ZMK Module](https://github.com/carrefinho/prospector-zmk-module)** — dongle status screen
+- **[TOTEM](https://github.com/GEIGEIGEIST/TOTEM)** by GEIGEIGEIST & **[Ferris Sweep](https://github.com/davidphilipbarr/Sweep)** by David Philip Barr — keyboard hardware & shield definitions

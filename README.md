@@ -8,26 +8,30 @@ Unified ZMK firmware configuration running on ZMK `main` (Zephyr 4.1), sharing a
 | :--- | :---: | :--- | :--- | :--- |
 | **Ferris Sweep** | 34 | nRFMicro 1.4 (`nrfmicro/nrf52840/zmk`) | Beekeeb Prospector dongle (`xiao_ble//zmk`) | 15 min |
 | **GEIGEIGEIST TOTEM** | 38 | Seeed XIAO nRF52840 (`xiao_ble//zmk`) | Standalone BLE split | 60 min |
+| **Beekeeb Toucan 2** | 36 *(42 matrix)* | Seeed XIAO nRF52840 (`xiao_ble//zmk`) | Standalone BLE split + Azoteq TPS43 trackpad + Sharp display | 60 min |
 
-*(Planned: standalone Toucan 2, Prospector dongle build for TOTEM, Balbuzzard dongle, and cross-OS Nordic/macOS support.)*
+*(Planned: Prospector dongle build for TOTEM, Balbuzzard dongle, and cross-OS Nordic/macOS support.)*
 
 ## Repository Layout
 
 ```text
 config/
-├── west.yml                    # ZMK main + Prospector module
+├── west.yml                    # ZMK main + Prospector, RGBLED, Azoteq & zoom modules
 ├── shared/
 │   ├── layers.dtsi             # Shared 4-char layer IDs (BASE..MDIA)
 │   ├── macros.dtsi             # Dead-key space helpers (m_tksp, m_qtsp, m_tlsp)
 │   ├── behaviors.dtsi          # TailorKey HRMs (parameterized per board) + thumbs
 │   ├── combos_nordic.dtsi      # Nordic/Icelandic combos (å æ þ ´ ø ö ð)
-│   ├── layers_common.dtsi      # Layout-agnostic layers (NAV, MSE, FUNC, MDIA)
+│   ├── layers_common.dtsi      # Layout-agnostic layers (GAME, NAV, MSE, FUNC, MDIA)
 │   └── layout_dvorak.dtsi      # Alpha-specific layers (BASE, SYM, NUM)
 ├── sweep.keymap / sweep.conf / sweep_dongle.conf
 ├── totem.keymap / totem.conf / totem_left.conf
+├── toucan.keymap / toucan_left.conf / toucan_right.conf
 └── boards/shields/
     ├── sweep/                  # Custom 34-key direct-pin shield + dongle overlay
-    └── totem/                  # 38-key matrix shield
+    ├── totem/                  # 38-key matrix shield
+    ├── toucan/                 # 42-key matrix shield + TPS43 trackpad config
+    └── nice_view_gem/          # LVGL 9 Toucan status screen (birdy logo, L/R battery, sleep)
 ```
 
 ## Layout Overview
@@ -83,14 +87,22 @@ Auto-generated on keymap changes by [keymap-drawer](https://github.com/caksoylar
 
 </details>
 
+<details>
+<summary><strong>Beekeeb Toucan 2 (36 active / 42 matrix)</strong></summary>
+
+![Toucan 2 Keymap](keymap-drawer/toucan.svg)
+
+</details>
+
 ## Firmware Artifacts (`build.yaml`)
 - `sweep_dongle_prospector` — Central Prospector dongle for Ferris Sweep
 - `sweep_left` / `sweep_right` — Peripheral Ferris Sweep halves
 - `totem_standalone_left` / `totem_standalone_right` — Standalone TOTEM halves
+- `toucan_standalone_left` / `toucan_standalone_right` — Standalone Toucan 2 halves (display + RGBLED / TPS43 trackpad + RGBLED)
 - `settings_reset` — Reset images for `xiao_ble//zmk` and `nrfmicro/nrf52840/zmk`
 
 ## Credits
 - **[Miryoku](https://github.com/manna-harbour/miryoku)** by Manna Harbour — foundational 36-key ergonomic layer & thumb architecture
 - **[Prospector ZMK Module](https://github.com/carrefinho/prospector-zmk-module)** — dongle status screen
-- **[TOTEM](https://github.com/GEIGEIGEIST/TOTEM)** by GEIGEIGEIST & **[Ferris Sweep](https://github.com/davidphilipbarr/Sweep)** by David Philip Barr — keyboard hardware & shield definitions
+- **[TOTEM](https://github.com/GEIGEIGEIST/TOTEM)** by GEIGEIGEIST, **[Ferris Sweep](https://github.com/davidphilipbarr/Sweep)** by David Philip Barr & **[Toucan](https://github.com/beekeeb/zmk-keyboard-toucan)** by Beekeeb — keyboard hardware, trackpad/display drivers & shield definitions
 - **[keymap-drawer](https://github.com/caksoylar/keymap-drawer)** by caksoylar — automated SVG keymap diagrams

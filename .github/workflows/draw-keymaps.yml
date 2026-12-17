@@ -1,0 +1,76 @@
+name: Draw Keymaps
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "config/**/*.keymap"
+      - "config/shared/**"
+      - "config/boards/shields/**/*.dtsi"
+      - "keymap-drawer/config.yaml"
+      - "keymap-drawer/*_info.json"
+      - ".github/workflows/draw-keymaps.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: draw-keymaps-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository (no persisted credentials)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install verified keymap-drawer (v0.23.0)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kd-wheel
+          python -m pip download --no-deps --only-binary=:all: --dest /tmp/kd-wheel "keymap-drawer==0.23.0"
+          echo "5d9ffe5a4881683678d06b8d914011d59446408ea5811c467c183ba32d9868dd  /tmp/kd-wheel/keymap_drawer-0.23.0-py3-none-any.whl" | sha256sum --check -
+          python -m pip install --no-cache-dir /tmp/kd-wheel/keymap_drawer-0.23.0-py3-none-any.whl
+
+      - name: Render keymap SVGs (offline, no credentials)
+        shell: bash
+        run: |
+          set -euo pipefail
+          keymap -c keymap-drawer/config.yaml parse -z config/sweep.keymap -o /tmp/sweep.yaml
+          keymap -c keymap-drawer/config.yaml draw -d config/boards/shields/sweep/sweep.dtsi /tmp/sweep.yaml -o keymap-drawer/sweep.svg
+
+          keymap -c keymap-drawer/config.yaml parse -z config/totem.keymap -o /tmp/totem.yaml
+          keymap -c keymap-drawer/config.yaml draw -j keymap-drawer/totem_info.json /tmp/totem.yaml -o keymap-drawer/totem.svg
+
+      - name: Commit and push updated SVGs (forward commit only)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git add -- keymap-drawer/sweep.svg keymap-drawer/totem.svg
+          if git diff --cached --quiet; then
+            echo "No keymap SVG changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(keymaps): update keymap-drawer SVGs [skip ci]"
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+            push origin "HEAD:${TARGET_BRANCH}"

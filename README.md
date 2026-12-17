@@ -30,13 +30,57 @@ config/
     └── totem/                  # 38-key matrix shield
 ```
 
-## Keymap Highlights
-- **Base:** TailorKey Dvorak with per-finger Home Row Mods (`tap-preferred`, opposite-hand triggers)
-- **7 Layers:** `BASE`, `NAV`, `MSE`, `SYM`, `NUM`, `FUNC`, `MDIA`
-- **Thumbs:** `NAV/SPACE`, `MDIA/TAB`, `MSE/ESC` (left) | `SYM/RET`, `NUM/BSPC`, `FUNC/DEL` (right) — 3rd thumbs mapped to thumb combos on 34-key Sweep
-- **TOTEM extra outer pinkies:** One-shot Shift (`&sk LSHFT`, left) and acute dead-key (`´`, right)
-- **Nordic/Icelandic combos:** `å`, `æ`, `þ`, `´`, `ø`, `ö`, `ð`
-- **Media & BT (`MDIA`):** BT profiles `0`–`4`, `BT_PRV`/`BT_NXT`, `BT_CLR`/`BT_CLR_ALL`, `OUT_TOG`/`OUT_USB`, mirrored `&bootloader`, and right-hand media controls (`Stop`, `Prev`, `Vol-`, `Vol+`, `Next`, `Mute`, `Play/Pause`)
+## Layout Overview
+
+This layout adapts [Miryoku](https://github.com/manna-harbour/miryoku) around a **Dvorak** base, **TailorKey**-tuned Home Row Mods, and **Nordic/Icelandic** input on US-International:
+
+- **Home Row Mods (`GACS`):** `GUI` (pinky), `Alt` (ring), `Ctrl` (middle), `Shift` (index), plus `RAlt` on top-row ring fingers (`,` / `R`). Per-finger `tapping-term-ms` (`260 / 240 / 230 / 190 ms` pinky → index), `tap-preferred`, `quick-tap-ms = 300`, `require-prior-idle-ms = 150 / 100 ms`, `hold-trigger-on-release`, and opposite-hand triggers.
+- **Miryoku thumb swap (`MDIA` ↔ `MSE`):** `MDIA` is promoted to the inner left `TAB` thumb (`&thumbs MDIA TAB`) for easy media/BT access, while `MSE` moves to the outer left `ESC` thumb (or left thumb combo on 34-key Sweep).
+- **34-key Sweep adaptations:** Missing outer thumbs are covered by thumb combos (`MSE/ESC`, `FUNC/DEL`, `DEL` on `NAV`, `MClick` on `MSE`, `)` on `SYM`, `K_APP` on `FUNC`). `NUM` keeps `0` and `-` on the `SPACE` and `TAB` thumbs to preserve 36/38-key muscle memory.
+- **38-key TOTEM outer pinkies:** One-shot Shift (`&sk LSHFT`, left) and acute accent dead-key (`´`, right).
+- **Dead-key helpers:** Macros send `'` + Space (`m_qtsp`), `` ` `` + Space (`m_tksp`), and `~` + Space (`m_tlsp`) so punctuation types cleanly on US-International layouts without waiting for a second keystroke.
+
+### Layers
+
+| # | Name | Trigger (Hold) | Purpose |
+| :-: | :--- | :--- | :--- |
+| `0` | `BASE` | Default | TailorKey Dvorak + Home Row Mods |
+| `1` | `NAV` | Left `SPACE` thumb | Clipboard shortcuts, `Caps Word`, arrows, `Home`/`End`/`PgUp`/`PgDn` |
+| `2` | `MSE` | Left `ESC` thumb / L combo | Mouse movement, scroll, and click keys |
+| `3` | `SYM` | Right `RET` thumb | Shifted number-row symbols, brackets, `¿` / `¡` / `ß` |
+| `4` | `NUM` | Right `BSPC` thumb | Left-hand numpad, `/`, `=`, `\`, quotes/ticks |
+| `5` | `FUNC` | Right `DEL` thumb / R combo | `F1`–`F12`, `PrtSc`, `ScrLk`, `K_APP` |
+| `6` | `MDIA` | Left `TAB` thumb | BT profiles `0`–`4`, `BT_CLR`, `OUT_TOG`/`OUT_USB`, mirrored `&bootloader`, media controls |
+
+### Nordic & Icelandic Combos (`BASE`, 40 ms)
+
+| Character | Keys | Fingers | Binding (US-Intl) |
+| :---: | :--- | :--- | :--- |
+| **å** | `O + E` | Left ring + middle | `RA(W)` |
+| **æ** | `E + U` | Left middle + index | `RA(Z)` |
+| **þ** | `, + .` | Left top ring + middle | `RA(T)` |
+| **´** *(acute)* | `T + N` | Right middle + ring | `SQT` (dead-key) |
+| **ø** | `H + T` | Right index + middle | `RA(L)` |
+| **ö** | `H + N` | Right index + ring | `RA(P)` |
+| **ð** | `C + R` | Right top middle + ring | `RA(D)` |
+
+## Keymap Diagrams
+
+Auto-generated on keymap changes by [keymap-drawer](https://github.com/caksoylar/keymap-drawer).
+
+<details open>
+<summary><strong>Ferris Sweep (34-key)</strong></summary>
+
+![Ferris Sweep Keymap](keymap-drawer/sweep.svg)
+
+</details>
+
+<details>
+<summary><strong>GEIGEIGEIST TOTEM (38-key)</strong></summary>
+
+![TOTEM Keymap](keymap-drawer/totem.svg)
+
+</details>
 
 ## Firmware Artifacts (`build.yaml`)
 - `sweep_dongle_prospector` — Central Prospector dongle for Ferris Sweep
@@ -48,3 +92,4 @@ config/
 - **[Miryoku](https://github.com/manna-harbour/miryoku)** by Manna Harbour — foundational 36-key ergonomic layer & thumb architecture
 - **[Prospector ZMK Module](https://github.com/carrefinho/prospector-zmk-module)** — dongle status screen
 - **[TOTEM](https://github.com/GEIGEIGEIST/TOTEM)** by GEIGEIGEIST & **[Ferris Sweep](https://github.com/davidphilipbarr/Sweep)** by David Philip Barr — keyboard hardware & shield definitions
+- **[keymap-drawer](https://github.com/caksoylar/keymap-drawer)** by caksoylar — automated SVG keymap diagrams

@@ -4,7 +4,6 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
-#include "../../../shared/layers.dtsi"
 
 //#define TOUCAN_WIN_MODE
 
@@ -138,7 +137,7 @@
         device = <&trackpad_split>;
         input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&swipe_button_mapper>;
         scroller {
-            layers = <NAV MSE>;
+            layers = <2 3>; // NAV, MSE (keep in sync with config/shared/layers.dtsi)
             input-processors = <
                 &zip_xy_to_scroll_mapper
                 &zip_scroll_scaler 1 20

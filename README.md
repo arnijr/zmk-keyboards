@@ -8,7 +8,7 @@ Unified ZMK firmware configuration running on ZMK `main` (Zephyr 4.1), sharing a
 | :--- | :---: | :--- | :--- | :--- |
 | **Ferris Sweep** | 34 | nRFMicro 1.4 (`nrfmicro/nrf52840/zmk`) | Beekeeb Prospector dongle (`xiao_ble//zmk`) | 15 min |
 | **GEIGEIGEIST TOTEM** | 38 | Seeed XIAO nRF52840 (`xiao_ble//zmk`) | Standalone BLE split | 60 min |
-| **Beekeeb Toucan 2** | 36 *(42 matrix)* | Seeed XIAO nRF52840 (`xiao_ble//zmk`) | Standalone BLE split + Azoteq TPS43 trackpad + Sharp display | 60 min |
+| **Beekeeb Toucan 2** | 36 | Seeed XIAO nRF52840 (`xiao_ble//zmk`) | Standalone BLE split + Azoteq TPS43 trackpad + Sharp display | 60 min |
 
 *(Planned: Prospector dongle build for TOTEM, Balbuzzard dongle, and cross-OS Nordic/macOS support.)*
 
@@ -30,7 +30,7 @@ config/
 └── boards/shields/
     ├── sweep/                  # Custom 34-key direct-pin shield + dongle overlay
     ├── totem/                  # 38-key matrix shield
-    ├── toucan/                 # 42-key matrix shield + TPS43 trackpad config
+    ├── toucan/                 # 36-key matrix shield + TPS43 trackpad config
     └── nice_view_gem/          # LVGL 9 Toucan status screen (birdy logo, L/R battery, sleep)
 ```
 
@@ -88,7 +88,7 @@ Auto-generated on keymap changes by [keymap-drawer](https://github.com/caksoylar
 </details>
 
 <details>
-<summary><strong>Beekeeb Toucan 2 (36 active / 42 matrix)</strong></summary>
+<summary><strong>Beekeeb Toucan 2 (36-key)</strong></summary>
 
 ![Toucan 2 Keymap](keymap-drawer/toucan.svg)
 

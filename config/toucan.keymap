@@ -5,25 +5,25 @@
 #include <dt-bindings/zmk/outputs.h>
 
 /*
- * Beekeeb Toucan 2 (42-key matrix, 36 active keys) position map:
- *    0 [ 1  2  3  4  5]   [ 6  7  8  9 10] 11
- *   12 [13 14 15 16 17]   [18 19 20 21 22] 23
- *   24 [25 26 27 28 29]   [30 31 32 33 34] 35
- *            [36 37 38]   [39 40 41]
+ * Beekeeb Toucan 2 (36-key, 5 columns per half) position map:
+ *    0  1  2  3  4     5  6  7  8  9
+ *   10 11 12 13 14    15 16 17 18 19
+ *   20 21 22 23 24    25 26 27 28 29
+ *         30 31 32    33 34 35
  */
-#define HRM_TRIGGER_L 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 36 37 38 39 40 41
-#define HRM_TRIGGER_R 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41
+#define HRM_TRIGGER_L 5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 30 31 32 33 34 35
+#define HRM_TRIGGER_R 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31 32 33 34 35
 
-#define POS_LT_RING 2
-#define POS_LT_MID  3
-#define POS_LH_RING 14
-#define POS_LH_MID  15
-#define POS_LH_IDX  16
-#define POS_RT_MID  8
-#define POS_RT_RING 9
-#define POS_RH_IDX  19
-#define POS_RH_MID  20
-#define POS_RH_RING 21
+#define POS_LT_RING 1
+#define POS_LT_MID  2
+#define POS_LH_RING 11
+#define POS_LH_MID  12
+#define POS_LH_IDX  13
+#define POS_RT_MID  7
+#define POS_RT_RING 8
+#define POS_RH_IDX  16
+#define POS_RH_MID  17
+#define POS_RH_RING 18
 
 #include "shared/layers.dtsi"
 #include "shared/macros.dtsi"
@@ -39,9 +39,9 @@
         base {
             display-name = "BASE";
             bindings = <
-                &none  BASE_L0  BASE_R0  &none
-                &none  BASE_L1  BASE_R1  &none
-                &none  BASE_L2  BASE_R2  &none
+                BASE_L0  BASE_R0
+                BASE_L1  BASE_R1
+                BASE_L2  BASE_R2
                 &thumbs MSE ESC  &thumbs NAV SPACE  &thumbs MDIA TAB    &thumbs SYM RET  &thumbs NUM BSPC  &thumbs FUNC DEL
             >;
         };
@@ -49,9 +49,9 @@
         game {
             display-name = "GAME";
             bindings = <
-                &none  GAME_L0  GAME_R0  &none
-                &none  GAME_L1  GAME_R1  &none
-                &none  GAME_L2  GAME_R2  &none
+                GAME_L0  GAME_R0
+                GAME_L1  GAME_R1
+                GAME_L2  GAME_R2
                 &thumbs NAV ESC  &kp SPACE          &thumbs MDIA TAB    &thumbs SYM RET  &thumbs NUM BSPC  &thumbs FUNC DEL
             >;
         };
@@ -59,9 +59,9 @@
         nav {
             display-name = "NAV";
             bindings = <
-                &none  NAV_L0   NAV_R0   &none
-                &none  NAV_L1   NAV_R1   &none
-                &none  NAV_L2   NAV_R2   &none
+                NAV_L0   NAV_R0
+                NAV_L1   NAV_R1
+                NAV_L2   NAV_R2
                 &none            &none              &none               &kp RET          &kp BSPC          &kp DEL
             >;
         };
@@ -69,9 +69,9 @@
         mse {
             display-name = "MSE";
             bindings = <
-                &none  MSE_L0   MSE_R0   &none
-                &none  MSE_L1   MSE_R1   &none
-                &none  MSE_L2   MSE_R2   &none
+                MSE_L0   MSE_R0
+                MSE_L1   MSE_R1
+                MSE_L2   MSE_R2
                 &none            &none              &none               &mkp RCLK        &mkp LCLK         &mkp MCLK
             >;
         };
@@ -79,9 +79,9 @@
         sym {
             display-name = "SYM";
             bindings = <
-                &none  SYM_L0   SYM_R0   &none
-                &none  SYM_L1   SYM_R1   &none
-                &none  SYM_L2   SYM_R2   &none
+                SYM_L0   SYM_R0
+                SYM_L1   SYM_R1
+                SYM_L2   SYM_R2
                 &kp LS(N9)       &kp LS(N0)         &kp UNDER           &none            &none             &none
             >;
         };
@@ -89,9 +89,9 @@
         num {
             display-name = "NUM";
             bindings = <
-                &none  NUM_L0   NUM_R0   &none
-                &none  NUM_L1   NUM_R1   &none
-                &none  NUM_L2   NUM_R2   &none
+                NUM_L0   NUM_R0
+                NUM_L1   NUM_R1
+                NUM_L2   NUM_R2
                 &kp DOT          &kp N0             &kp MINUS           &none            &none             &none
             >;
         };
@@ -99,9 +99,9 @@
         func {
             display-name = "FUNC";
             bindings = <
-                &none  FUNC_L0  FUNC_R0  &none
-                &none  FUNC_L1  FUNC_R1  &none
-                &none  FUNC_L2  FUNC_R2  &none
+                FUNC_L0  FUNC_R0
+                FUNC_L1  FUNC_R1
+                FUNC_L2  FUNC_R2
                 &kp SPACE        &kp TAB            &none               &none            &none             &none
             >;
         };
@@ -109,9 +109,9 @@
         mdia {
             display-name = "MDIA";
             bindings = <
-                &none  MDIA_L0  MDIA_R0  &none
-                &none  MDIA_L1  MDIA_R1  &none
-                &none  MDIA_L2  MDIA_R2  &none
+                MDIA_L0  MDIA_R0
+                MDIA_L1  MDIA_R1
+                MDIA_L2  MDIA_R2
                 &none            &none              &none               &kp C_MUTE       &kp C_PP          &kp C_STOP
             >;
         };

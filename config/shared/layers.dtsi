@@ -1,8 +1,9 @@
 /* Shared layer indices (4-char display names kept consistent across all boards) */
 #define BASE 0
-#define NAV  1
-#define MSE  2
-#define SYM  3
-#define NUM  4
-#define FUNC 5
-#define MDIA 6
+#define GAME 1
+#define NAV  2
+#define MSE  3
+#define SYM  4
+#define NUM  5
+#define FUNC 6
+#define MDIA 7

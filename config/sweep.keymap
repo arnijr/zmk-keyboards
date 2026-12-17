@@ -48,7 +48,7 @@
     combos {
         compatible = "zmk,combos";
 
-        // Left Thumbs: Outer(30) + Inner(31) = MSE / ESC
+        // Left Thumbs: Outer(30) + Inner(31) = MSE / ESC (BASE)
         combo_magic_esc {
             timeout-ms = <50>;
             key-positions = <30 31>;
@@ -56,12 +56,20 @@
             layers = <BASE>;
         };
 
+        // Left Thumbs: Outer(30) + Inner(31) = NAV / ESC (GAME)
+        combo_game_nav_esc {
+            timeout-ms = <50>;
+            key-positions = <30 31>;
+            bindings = <&thumb_combo_behavior NAV ESC>;
+            layers = <GAME>;
+        };
+
         // Right Thumbs: Inner(32) + Outer(33) = FUNC / DEL
         combo_func_del {
             timeout-ms = <50>;
             key-positions = <32 33>;
             bindings = <&thumb_combo_behavior FUNC DEL>;
-            layers = <BASE>;
+            layers = <BASE GAME>;
         };
 
         // Right Thumbs: Inner(32) + Outer(33) = DEL (ONLY on Nav Layer)
@@ -107,6 +115,16 @@
                 BASE_L1   BASE_R1
                 BASE_L2   BASE_R2
                 &thumbs NAV SPACE   &thumbs MDIA TAB      &thumbs SYM RET   &thumbs NUM BSPC
+            >;
+        };
+
+        game {
+            display-name = "GAME";
+            bindings = <
+                GAME_L0   GAME_R0
+                GAME_L1   GAME_R1
+                GAME_L2   GAME_R2
+                &kp SPACE           &thumbs MDIA TAB      &thumbs SYM RET   &thumbs NUM BSPC
             >;
         };
 

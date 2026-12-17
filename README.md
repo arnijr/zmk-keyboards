@@ -42,15 +42,16 @@ This layout adapts [Miryoku](https://github.com/manna-harbour/miryoku) around a 
 
 ### Layers
 
-| # | Name | Trigger (Hold) | Purpose |
+| # | Name | Trigger | Purpose |
 | :-: | :--- | :--- | :--- |
 | `0` | `BASE` | Default | TailorKey Dvorak + Home Row Mods |
-| `1` | `NAV` | Left `SPACE` thumb | Clipboard shortcuts, `Caps Word`, arrows, `Home`/`End`/`PgUp`/`PgDn` |
-| `2` | `MSE` | Left `ESC` thumb / L combo | Mouse movement, scroll, and click keys |
-| `3` | `SYM` | Right `RET` thumb | Shifted number-row symbols, brackets, `¿` / `¡` / `ß` |
-| `4` | `NUM` | Right `BSPC` thumb | Left-hand numpad, `/`, `=`, `\`, quotes/ticks |
-| `5` | `FUNC` | Right `DEL` thumb / R combo | `F1`–`F12`, `PrtSc`, `ScrLk`, `K_APP` |
-| `6` | `MDIA` | Left `TAB` thumb | BT profiles `0`–`4`, `BT_CLR`, `OUT_TOG`/`OUT_USB`, mirrored `&bootloader`, media controls |
+| `1` | `GAME` | Toggle (`MDIA` + `J`) | Plain QWERTY (no HRMs / no Nordic combos) for gaming & demos; plain `SPACE`, `NAV` on `ESC` thumb/combo |
+| `2` | `NAV` | Hold Left `SPACE` thumb | Clipboard shortcuts, `Caps Word`, arrows, `Home`/`End`/`PgUp`/`PgDn` |
+| `3` | `MSE` | Hold Left `ESC` thumb / L combo | Mouse movement, scroll, and click keys |
+| `4` | `SYM` | Hold Right `RET` thumb | Shifted number-row symbols, brackets, `¿` / `¡` / `ß` |
+| `5` | `NUM` | Hold Right `BSPC` thumb | Left-hand numpad, `/`, `=`, `\`, quotes/ticks |
+| `6` | `FUNC` | Hold Right `DEL` thumb / R combo | `F1`–`F12`, `PrtSc`, `ScrLk`, `K_APP` |
+| `7` | `MDIA` | Hold Left `TAB` thumb | BT profiles `0`–`4`, `BT_CLR`, `&tog GAME`, `OUT_TOG`/`OUT_USB`, mirrored `&bootloader`, media controls |
 
 ### Nordic & Icelandic Combos (`BASE`, 40 ms)
 

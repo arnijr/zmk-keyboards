@@ -46,6 +46,16 @@
             >;
         };
 
+        game {
+            display-name = "GAME";
+            bindings = <
+                            GAME_L0   GAME_R0
+                            GAME_L1   GAME_R1
+                &kp LSHFT   GAME_L2   GAME_R2   &kp SQT
+                &thumbs NAV ESC  &kp SPACE          &thumbs MDIA TAB    &thumbs SYM RET  &thumbs NUM BSPC  &thumbs FUNC DEL
+            >;
+        };
+
         nav {
             display-name = "NAV";
             bindings = <

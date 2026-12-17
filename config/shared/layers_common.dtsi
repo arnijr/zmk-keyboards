@@ -1,7 +1,15 @@
 /*
- * Layout-agnostic 5-key half-row macros for NAV, MSE, FUNC, and MDIA.
+ * Layout-agnostic 5-key half-row macros for GAME, NAV, MSE, FUNC, and MDIA.
  * Shared across all boards regardless of alpha layout (Dvorak / QWERTY).
  */
+
+/* --- GAME (Plain QWERTY, no HRMs) --- */
+#define GAME_L0 &kp Q        &kp W         &kp E         &kp R         &kp T
+#define GAME_R0 &kp Y        &kp U         &kp I         &kp O         &kp P
+#define GAME_L1 &kp A        &kp S         &kp D         &kp F         &kp G
+#define GAME_R1 &kp H        &kp J         &kp K         &kp L         &kp SEMI
+#define GAME_L2 &kp Z        &kp X         &kp C         &kp V         &kp B
+#define GAME_R2 &kp N        &kp M         &kp COMMA     &kp DOT       &kp FSLH
 
 /* --- NAV --- */
 #define NAV_L0  &kp LC(Z)    &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp LC(LS(Z))
@@ -32,5 +40,5 @@
 #define MDIA_R0 &none        &none         &none         &none         &none
 #define MDIA_L1 &bt BT_PRV   &bt BT_NXT    &none         &bt BT_CLR_ALL &bt BT_CLR
 #define MDIA_R1 &kp C_STOP   &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
-#define MDIA_L2 &bootloader  &sys_reset    &none         &out OUT_TOG  &out OUT_USB
+#define MDIA_L2 &bootloader  &sys_reset    &tog GAME     &out OUT_TOG  &out OUT_USB
 #define MDIA_R2 &none        &none         &none         &none         &bootloader

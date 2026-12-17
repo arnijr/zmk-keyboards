@@ -56,6 +56,9 @@ jobs:
           keymap -c keymap-drawer/config.yaml parse -z config/totem.keymap -o /tmp/totem.yaml
           keymap -c keymap-drawer/config.yaml draw -j keymap-drawer/totem_info.json /tmp/totem.yaml -o keymap-drawer/totem.svg
 
+          keymap -c keymap-drawer/config.yaml parse -z config/toucan.keymap -o /tmp/toucan.yaml
+          keymap -c keymap-drawer/config.yaml draw -d config/boards/shields/toucan/toucan.dtsi /tmp/toucan.yaml -o keymap-drawer/toucan.svg
+
       - name: Commit and push updated SVGs (forward commit only)
         shell: bash
         env:
@@ -63,7 +66,7 @@ jobs:
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          git add -- keymap-drawer/sweep.svg keymap-drawer/totem.svg
+          git add -- keymap-drawer/sweep.svg keymap-drawer/totem.svg keymap-drawer/toucan.svg
           if git diff --cached --quiet; then
             echo "No keymap SVG changes to commit."
             exit 0
